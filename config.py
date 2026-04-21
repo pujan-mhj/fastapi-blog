@@ -12,5 +12,6 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     SQLALCHEMY_DATABASE_URL: str
     MAX_UPLOAD_SIZE_BYTES: int = 5 * 1024 * 1024  # 5 MB
+    POST_PER_PAGE: int = 10
 
 settings = Settings()
