@@ -1,0 +1,39 @@
+{
+    // 🐍 Python
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    // 🧪 Pytest integration (shows Test Explorer UI)
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.autoTestDiscoverOnSaveEnabled": true,
+    // ⚡ Ruff as single source of truth
+    "python.formatting.provider": "none",
+    "python.linting.enabled": false,
+    // Enable Ruff
+    "ruff.enable": true,
+    // Format on save
+    "editor.formatOnSave": true,
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    // Auto-fix + import sorting
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    // Clean code hygiene
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    // Better import resolution (important for FastAPI structure)
+    "python.analysis.extraPaths": [
+        "./"
+    ],
+    // Optional: faster file watching
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true
+    }
+}

@@ -10,6 +10,7 @@ wheels/
 .venv
 *.db
 .env
+.env.test
 media/*
 populate_db.py
 populate_images/
