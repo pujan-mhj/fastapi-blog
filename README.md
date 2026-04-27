@@ -101,8 +101,14 @@ You should see the PostgreSQL container running with status `healthy` or `up`.
 
 Alembic manages database schema migrations. Run all pending migrations:
 
+#### Local Development
 ```bash
 uv run alembic upgrade head
+```
+
+#### Using Docker Compose
+```bash
+docker-compose exec app alembic upgrade head
 ```
 
 This will:
@@ -113,8 +119,14 @@ This will:
 
 Populate the database with sample data:
 
+#### Local Development
 ```bash
 uv run python populate_db.py
+```
+
+#### Using Docker Compose
+```bash
+docker-compose exec app python populate_db.py
 ```
 
 This script will:
@@ -125,27 +137,54 @@ This script will:
 
 ## Running the Application
 
-### Start the FastAPI Server
+### Option 1: Local Development (Recommended for Development)
 
 ```bash
 uv run fastapi dev main.py
 ```
 
-Or with uvicorn directly:
+The API will be available at: **http://localhost:8000**
+
+### Option 2: Using Docker Compose (Production-like Setup)
 
 ```bash
-uv run uvicorn main:app --reload
+# Build and start all services
+docker-compose up --build
+
+# Or run in background
+docker-compose up -d --build
 ```
 
-The API will be available at: **http://localhost:8000**
+The API will be available at: **http://localhost:8080**
 
 ### Access the Application
 
-- **Web Interface:** http://localhost:8000
-- **API Documentation (Swagger UI):** http://localhost:8000/docs
-- **Alternative Docs (ReDoc):** http://localhost:8000/redoc
+- **Web Interface:** http://localhost:8000 (local) / http://localhost:8080 (Docker)
+- **API Documentation (Swagger UI):** http://localhost:8000/docs (local) / http://localhost:8080/docs (Docker)
+- **Alternative Docs (ReDoc):** http://localhost:8000/redoc (local) / http://localhost:8080/redoc (Docker)
 
 ## Database Management
+
+### Running Migrations
+
+#### Local Development
+```bash
+uv run alembic upgrade head
+```
+
+#### Using Docker Compose
+```bash
+docker-compose exec app alembic upgrade head
+```
+
+#### Create New Migration
+```bash
+# Local
+uv run alembic revision --autogenerate -m "migration message"
+
+# Docker
+docker-compose exec app alembic revision --autogenerate -m "migration message"
+```
 
 ### View Database Schema
 
@@ -164,14 +203,14 @@ If you need to start fresh:
 docker-compose down
 
 # Remove volumes (WARNING: This deletes all data!)
-docker volume rm fastapi-blog_postgres_data
+docker volume rm postgres_data
 
 # Start fresh
 docker-compose up -d
 
 # Re-run migrations and seed
-uv run alembic upgrade head
-uv run python populate_db.py
+docker-compose exec app alembic upgrade head
+docker-compose exec app python populate_db.py
 ```
 
 ### Stop Database
